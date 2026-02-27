@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>问题详情 - 销售话术知识库</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-action" onclick="window.history.back()">← 返回</div>
+        <div class="header-title">问题详情</div>
+        <div class="header-action"></div>
+    </div>
+
+    <div class="container">
+        <!-- 问题信息 -->
+        <div class="card" id="questionDetail"></div>
+
+        <!-- 回答列表 -->
+        <div class="card">
+            <h3 style="margin-bottom: 16px; font-size: 16px;">回答列表</h3>
+            <div id="answerList"></div>
+        </div>
+
+        <!-- 发布回答 -->
+        <div class="card">
+            <h3 style="margin-bottom: 16px; font-size: 16px;">我来回答</h3>
+            <form id="answerForm">
+                <div class="form-group">
+                    <textarea class="form-textarea" id="answerContent" placeholder="分享你的应对话术和经验..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">发布回答</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>

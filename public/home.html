@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>首页 - 销售话术知识库</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-title">💡 销售知识库</div>
+        <div class="header-action" id="userInfo">加载中...</div>
+    </div>
+
+    <div class="container">
+        <!-- 今日金句推荐 -->
+        <div id="goldenSection"></div>
+
+        <!-- 分类筛选 -->
+        <div class="category-filter">
+            <div class="category-btn active" data-category="all">全部</div>
+            <div class="category-btn" data-category="product">本品信息</div>
+            <div class="category-btn" data-category="competitor">竞品信息</div>
+            <div class="category-btn" data-category="process">销售流程</div>
+        </div>
+
+        <!-- 问题列表 -->
+        <div class="card">
+            <div id="questionList"></div>
+        </div>
+    </div>
+
+    <!-- 浮动按钮 -->
+    <div class="fab" onclick="window.location.href='question.html'">+</div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="window.location.href='home.html'">
+            <div class="nav-icon">🏠</div>
+            <div>首页</div>
+        </div>
+        <div class="nav-item" onclick="window.location.href='search.html'">
+            <div class="nav-icon">🔍</div>
+            <div>搜索</div>
+        </div>
+        <div class="nav-item" id="exportBtn">
+            <div class="nav-icon">📊</div>
+            <div>导出</div>
+        </div>
+        <div class="nav-item" onclick="logout()">
+            <div class="nav-icon">👤</div>
+            <div>我的</div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

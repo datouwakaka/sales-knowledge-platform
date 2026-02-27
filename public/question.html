@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>提问 - 销售话术知识库</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-action" onclick="window.history.back()">← 返回</div>
+        <div class="header-title">发布问题</div>
+        <div class="header-action"></div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <form id="questionForm">
+                <div class="form-group">
+                    <label class="form-label">问题分类 *</label>
+                    <select class="form-select" id="category" required>
+                        <option value="">请选择分类</option>
+                        <option value="product">本品信息</option>
+                        <option value="competitor">竞品信息</option>
+                        <option value="process">销售流程</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">问题标题 *</label>
+                    <input type="text" class="form-input" id="title" placeholder="例如：客户问L9和问界M9如何对比？" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">问题描述</label>
+                    <textarea class="form-textarea" id="description" placeholder="详细描述客户的问题场景和具体疑问..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">发布问题</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        checkAuth();
+
+        document.getElementById('questionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            const questionData = {
+                category: document.getElementById('category').value,
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                author: user.username,
+                authorId: user.id
+            };
+
+            try {
+                const response = await fetch('/api/questions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(questionData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('问题发布成功！');
+                    window.location.href = 'home.html';
+                } else {
+                    alert(data.message || '发布失败');
+                }
+            } catch (error) {
+                alert('网络错误，请稍后重试');
+            }
+        });
+    </script>
+</body>
+</html>

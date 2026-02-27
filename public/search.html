@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>搜索 - 销售话术知识库</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-action" onclick="window.history.back()">← 返回</div>
+        <div class="header-title">搜索</div>
+        <div class="header-action"></div>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" class="form-input search-input" id="searchInput" placeholder="搜索问题或关键词...">
+            <button class="btn btn-primary" onclick="performSearch()">搜索</button>
+        </div>
+
+        <div class="card" id="searchResults">
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <div class="empty-text">输入关键词开始搜索</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='home.html'">
+            <div class="nav-icon">🏠</div>
+            <div>首页</div>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='search.html'">
+            <div class="nav-icon">🔍</div>
+            <div>搜索</div>
+        </div>
+        <div class="nav-item" id="exportBtn">
+            <div class="nav-icon">📊</div>
+            <div>导出</div>
+        </div>
+        <div class="nav-item" onclick="logout()">
+            <div class="nav-icon">👤</div>
+            <div>我的</div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
